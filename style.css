@@ -245,12 +245,14 @@ select option { background: #1a1a1a; }
 
 /* ── ADS & AFFILIATE ── */
 .ad-slot {
+   display: none;
   border: 2px dashed var(--border); border-radius: var(--radius);
   padding: 1.4rem; text-align: center; color: var(--muted);
   font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase;
   margin: 2rem 0; background: rgba(255,255,255,0.012); font-weight: 700;
 }
 .affiliate-bar {
+    display: none;
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 0.9rem 1.2rem;
   display: flex; align-items: center; justify-content: space-between;
