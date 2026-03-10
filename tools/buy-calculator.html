@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Should I Buy This? — Purchase Decision Calculator | LifeCheatSheet</title>
+  <meta name="description" content="Use the LifeCheatSheet buy calculator to decide if you should purchase something. Enter the price, income, and usage and get an instant Buy, Think About It, or Skip verdict." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lifecheatsheet.com/tools/buy-calculator.html" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+
+  <div id="site-nav" data-root="../"></div>
+
+  <main class="page-wrap">
+
+    <!-- HEADER -->
+    <div class="tool-header fu">
+      <a href="../index.html" class="back-link">← All Tools</a>
+      <div class="eyebrow">Finance Tool</div>
+      <h1>Should I Buy This?</h1>
+      <p>Stop justifying impulse purchases. Enter a few numbers and get an honest verdict on whether that thing is worth your money right now.</p>
+    </div>
+
+    <!-- AD SLOT — TOP -->
+    <div class="ad-slot ad-slot-sm">📢 Google AdSense — Leaderboard (728×90)</div>
+
+    <!-- TOOL -->
+    <div class="tool-layout fu2">
+
+      <!-- INPUT PANEL -->
+      <div class="panel">
+        <div class="panel-title">Your Numbers</div>
+
+        <div class="form-group">
+          <label for="price">Item Price ($)</label>
+          <input type="number" id="price" placeholder="e.g. 120" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="income">Monthly Take-Home Income ($)</label>
+          <input type="number" id="income" placeholder="e.g. 3500" min="0" />
+        </div>
+
+        <div class="form-group">
+          <label for="uses">Estimated Times You'll Use It</label>
+          <input type="number" id="uses" placeholder="e.g. 30" min="1" />
+        </div>
+
+        <div class="form-group">
+          <label for="savings">Current Savings ($)</label>
+          <input type="number" id="savings" placeholder="e.g. 2000" min="0" />
+        </div>
+
+        <button class="btn btn-primary" onclick="calculate()">Get My Verdict ⚡</button>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div class="result-panel" id="result-panel">
+        <div class="panel-title">Your Verdict</div>
+        <div class="result-empty" id="result-empty">
+          <div class="ei">🛒</div>
+          <div>Fill in your numbers on the left to see your verdict.</div>
+        </div>
+        <div id="result-content" style="display:none;display:flex;flex-direction:column;gap:1rem"></div>
+      </div>
+
+    </div>
+
+    <!-- AFFILIATE PLACEHOLDER -->
+    <div class="affiliate-bar">
+      <p>💳 Want to track all your spending automatically? Try a budgeting app.</p>
+      <a href="#">Affiliate Link Placeholder →</a>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <section class="panel fu3" style="margin-top:1.5rem">
+      <div class="panel-title">How the Verdict Works</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;font-size:0.85rem;color:var(--muted)">
+        <div>
+          <div style="color:var(--accent);font-weight:700;margin-bottom:0.3rem">✅ Buy</div>
+          Cost per use is low, item is less than 5% of monthly income, and savings cushion is healthy.
+        </div>
+        <div>
+          <div style="color:var(--accent2);font-weight:700;margin-bottom:0.3rem">🤔 Think About It</div>
+          It's borderline — the cost is manageable but worth pausing on before clicking checkout.
+        </div>
+        <div>
+          <div style="color:var(--danger);font-weight:700;margin-bottom:0.3rem">❌ Skip</div>
+          High cost per use, eats too much of your income, or your savings are too thin right now.
+        </div>
+      </div>
+    </section>
+
+    <!-- AD SLOT — BOTTOM -->
+    <div class="ad-slot">📢 Google AdSense — Rectangle (336×280)</div>
+
+    <!-- RELATED TOOLS -->
+    <section class="related-section fu4">
+      <div class="section-label">More Tools</div>
+      <h2 class="section-title">Keep the momentum going</h2>
+      <div class="related-grid">
+        <a href="side-hustle-generator.html" class="related-card"><span class="rc-icon">💼</span><span class="rc-name">Side Hustle Generator</span></a>
+        <a href="workout-generator.html" class="related-card"><span class="rc-icon">💪</span><span class="rc-name">Workout Generator</span></a>
+        <a href="excuse-generator.html" class="related-card"><span class="rc-icon">😅</span><span class="rc-name">Excuse Generator</span></a>
+        <a href="movie-picker.html" class="related-card"><span class="rc-icon">🎬</span><span class="rc-name">Movie Picker</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer" data-root="../"></div>
+  <script src="../script.js"></script>
+  <script>
+    function calculate() {
+      const price   = parseFloat(document.getElementById('price').value);
+      const income  = parseFloat(document.getElementById('income').value);
+      const uses    = parseFloat(document.getElementById('uses').value);
+      const savings = parseFloat(document.getElementById('savings').value);
+
+      if (!price || !income || !uses || savings === undefined || isNaN(savings)) {
+        alert('Please fill in all fields to get your verdict.');
+        return;
+      }
+
+      const costPerUse   = price / uses;
+      const pctOfIncome  = (price / income) * 100;
+      const savingsRatio = price / savings;
+
+      // Score: 0 = buy, high = skip
+      let score = 0;
+      if (pctOfIncome > 15)  score += 3;
+      else if (pctOfIncome > 8) score += 2;
+      else if (pctOfIncome > 4) score += 1;
+
+      if (costPerUse > 20) score += 2;
+      else if (costPerUse > 8) score += 1;
+
+      if (savings < price * 2) score += 2;
+      else if (savings < price * 5) score += 1;
+
+      let verdict, verdictClass, emoji, advice;
+
+      if (score <= 1) {
+        verdict = 'Buy It'; verdictClass = 'verdict-buy'; emoji = '✅';
+        advice = 'The numbers check out. This is a solid purchase that fits your financial picture. Go for it.';
+      } else if (score <= 3) {
+        verdict = 'Think About It'; verdictClass = 'verdict-maybe'; emoji = '🤔';
+        advice = 'It\'s not a terrible purchase, but take 48 hours before buying. If you still want it, you probably need it.';
+      } else {
+        verdict = 'Skip It'; verdictClass = 'verdict-skip'; emoji = '❌';
+        advice = 'The math isn\'t in your favor right now. Either the price is too steep or your savings buffer is too thin. Wait.';
+      }
+
+      document.getElementById('result-empty').style.display = 'none';
+      const content = document.getElementById('result-content');
+      content.style.display = 'flex';
+      content.innerHTML = `
+        <div class="verdict ${verdictClass}">${emoji} ${verdict}</div>
+        <div class="stat-row">
+          <div class="stat-item">
+            <span class="stat-label">Cost Per Use</span>
+            <span class="stat-value">$${costPerUse.toFixed(2)}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">% of Monthly Income</span>
+            <span class="stat-value">${pctOfIncome.toFixed(1)}%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Savings After Purchase</span>
+            <span class="stat-value">$${(savings - price).toLocaleString()}</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Months to Earn Back</span>
+            <span class="stat-value">${(price / income).toFixed(2)} mo</span>
+          </div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;font-size:0.88rem;color:var(--muted);line-height:1.6">
+          💡 ${advice}
+        </div>
+      `;
+    }
+
+    // Allow Enter key
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') calculate(); });
+  </script>
+</body>
+</html>

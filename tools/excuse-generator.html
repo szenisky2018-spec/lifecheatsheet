@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excuse Generator — Believable Excuses for Any Situation | LifeCheatSheet</title>
+  <meta name="description" content="Need a believable excuse fast? The LifeCheatSheet Excuse Generator creates ready-to-send excuse messages for work, school, canceling plans, or family events." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lifecheatsheet.com/tools/excuse-generator.html" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="site-nav" data-root="../"></div>
+
+  <main class="page-wrap">
+    <div class="tool-header fu">
+      <a href="../index.html" class="back-link">← All Tools</a>
+      <div class="eyebrow">Social Tool</div>
+      <h1>Excuse Generator</h1>
+      <p>Sometimes you just can't. Select your situation and get a ready-to-send excuse — believable, polite, and no guilt required. Use responsibly.</p>
+    </div>
+
+    <div class="ad-slot ad-slot-sm">📢 Google AdSense — Leaderboard (728×90)</div>
+
+    <div class="tool-layout fu2">
+      <div class="panel">
+        <div class="panel-title">Your Situation</div>
+        <div class="form-group">
+          <label for="situation">I need an excuse for...</label>
+          <select id="situation">
+            <option value="">— Choose situation —</option>
+            <option value="work">Missing Work / Calling In</option>
+            <option value="school">Skipping School / Class</option>
+            <option value="plans">Canceling Plans with Friends</option>
+            <option value="family">Getting Out of a Family Event</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="generateExcuse()">Generate My Excuse ⚡</button>
+        <button class="btn btn-outline" onclick="generateExcuse()" style="width:100%;margin-top:0.75rem" id="another-btn" style="display:none">Generate Another →</button>
+      </div>
+
+      <div class="result-panel">
+        <div class="panel-title">Your Excuse</div>
+        <div class="result-empty" id="result-empty"><div class="ei">😅</div><div>Pick a situation to generate your excuse.</div></div>
+        <div id="result-content" style="display:none;flex-direction:column;gap:1rem"></div>
+      </div>
+    </div>
+
+    <div class="panel fu3" style="margin-top:1.5rem;border-color:rgba(200,241,53,0.15)">
+      <div class="panel-title">⚠️ Responsible Use</div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.7">This tool is meant for low-stakes situations — skipping a party, taking a mental health day, or avoiding an awkward family dinner. Please don't use these for anything that could hurt someone's trust in you long-term. Honesty is usually the better cheat code.</p>
+    </div>
+
+    <div class="ad-slot">📢 Google AdSense — Rectangle (336×280)</div>
+
+    <section class="related-section fu4">
+      <div class="section-label">More Tools</div>
+      <h2 class="section-title">Keep the momentum going</h2>
+      <div class="related-grid">
+        <a href="buy-calculator.html" class="related-card"><span class="rc-icon">🛒</span><span class="rc-name">Should I Buy This?</span></a>
+        <a href="workout-generator.html" class="related-card"><span class="rc-icon">💪</span><span class="rc-name">Workout Generator</span></a>
+        <a href="movie-picker.html" class="related-card"><span class="rc-icon">🎬</span><span class="rc-name">Movie Picker</span></a>
+        <a href="side-hustle-generator.html" class="related-card"><span class="rc-icon">💼</span><span class="rc-name">Side Hustle Generator</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-root="../"></div>
+  <script src="../script.js"></script>
+  <script>
+  const EXCUSES = {
+    work: [
+      "Hi [Name], I'm really sorry for the short notice, but I woke up this morning feeling quite unwell — I've been dealing with a bad stomach bug since last night and I genuinely don't think I'd be able to function at work today. I'll make sure to catch up on anything urgent remotely if I can manage, and I'll keep you posted if things don't improve. Sorry again for the inconvenience.",
+      "Hey [Name], I hate to do this, but I won't be able to come in today. I've had an intense migraine since early this morning and I've tried everything but it's just not letting up. I'll check my emails when I'm able to and make sure nothing falls through the cracks. Thank you for understanding.",
+      "Hi [Name], I wanted to give you a heads up — my [family member] had a bit of a medical situation last night and I need to be with them today to help out. I don't expect it to turn into anything serious but I need to be available. I'll make up the time and can work late tomorrow or this weekend if needed.",
+      "Hey [Name], really sorry for the late notice. My car won't start this morning and I'm dealing with a roadside assistance situation. I don't have a reliable way to get in and the nearest mechanic can't look at it until later. I'll work from home as much as I can and stay on top of messages. Really sorry about this.",
+      "Hi [Name], I have to be honest — I've been under the weather for a couple of days now and kept thinking I'd push through, but I woke up worse today. I don't want to bring anything into the office so I think it's better if I stay home and rest. I'll be back on my feet as soon as possible.",
+      "Hey, I'm so sorry but I need to call in today — I had a plumbing emergency at home that I discovered this morning and I need to wait for an emergency plumber. Water is shut off to part of the apartment and it's not something I can leave unattended. I really appreciate your understanding."
+    ],
+    school: [
+      "Hi [Teacher/Professor's name], I'm writing to let you know I won't be in class today. I've been unwell since yesterday evening and feel too sick to attend without potentially spreading it to others. Could you let me know what was covered and if there's anything I should read or complete? I'll make sure to catch up before the next class.",
+      "Hello, I wanted to reach out and let you know I'll be missing class today. I had a family matter come up that I need to deal with — it's not something I could have anticipated. I'd really appreciate it if you could let me know what I'll be missing so I can make sure I stay on track.",
+      "Hi, I'm sorry to let you know I'll be absent today. I'm dealing with a bad migraine that's making it impossible to focus or even look at a screen for long. I'm hoping to be back tomorrow. Please let me know if there's anything important I need to catch up on.",
+      "Hi [Name], I hope this message finds you well. I unfortunately won't be able to make it to class today — I have an important medical appointment that I wasn't able to reschedule. I'll make sure to get notes from a classmate and review anything I've missed. Thank you for your understanding.",
+      "Hi, I wanted to give you advance notice that I'll miss today's session. I'm a caregiver for a family member and they need assistance today that I can't put off. I take my attendance seriously and I'll do whatever I need to in order to stay caught up."
+    ],
+    plans: [
+      "Hey, I am SO sorry to do this last minute, but I'm not going to be able to make it tonight. I've been feeling really off all day — I think I might be coming down with something. I genuinely wanted to come but I know you'd rather I stay home than get everyone sick. Can we please reschedule soon? I'll make it up to you, I promise.",
+      "Ugh, I feel terrible saying this but I have to cancel tonight. My [anxiety/back pain/headache] has been really bad today and I just know pushing through would be a bad idea. Please don't hate me — I was really looking forward to this. Can we find another night that works?",
+      "Hey, I hate to be that person but I really need to cancel tonight. A family thing has come up that I have to deal with and I honestly didn't see it coming. I'm really sorry for the short notice — you know I wouldn't do this if I had any other choice. Let's reschedule, I'll pick the place next time.",
+      "I'm so sorry, something's come up with work and I genuinely cannot get away tonight without it being a real problem for me. I feel awful about canceling at the last minute — you mean a lot to me and I don't want this to become a habit. Can we pick another night this week?",
+      "Hey, I really hate to do this but I have to bail on tonight. I've had zero sleep and I'm running on empty — I'd be miserable company and I'd rather reschedule so we can actually enjoy ourselves. Rain check? You choose the place."
+    ],
+    family: [
+      "Hi everyone, I'm so sorry — I'm not going to be able to make it to [event] this time. I've been dealing with something that I really need to take care of this weekend, and unfortunately I can't move it. I really wish I could be there. I'll make sure to call [person] and wish them well directly. Sending all my love.",
+      "Hey, I hate that I have to say this but I won't be able to come to [event]. I haven't been feeling well for the past couple of days and I don't want to be around everyone in this state, especially the little ones. I hope it's a wonderful time — please give everyone a hug from me.",
+      "I'm so sorry, I have a prior commitment that came up a while ago that I completely forgot about when this was being planned. I feel terrible — I know this is important. I'll try to stop by briefly if I can make it work, but I don't want to promise something I'm not sure I can deliver. Love you all.",
+      "I'm really sorry but I'm going to have to miss this one. My partner has been under the weather and I don't feel comfortable leaving them home alone right now. I know [person] will understand — please let them know I'm thinking of them and I'll make it up in person soon.",
+      "Hey, I've been dealing with a tough couple of weeks and honestly I'm just not in a space to be social right now. I don't want to bring low energy to what should be a happy occasion. Please give everyone my love — I'll catch up with everyone soon."
+    ]
+  };
+
+  let lastIndex = -1;
+
+  function generateExcuse() {
+    const sit = document.getElementById('situation').value;
+    if (!sit) { alert('Please select a situation first.'); return; }
+
+    const list = EXCUSES[sit];
+    let idx;
+    do { idx = Math.floor(Math.random() * list.length); } while (idx === lastIndex && list.length > 1);
+    lastIndex = idx;
+
+    const labels = { work:'Missing Work', school:'Skipping Class', plans:'Canceling Plans', family:'Family Event' };
+
+    document.getElementById('result-empty').style.display = 'none';
+    const c = document.getElementById('result-content');
+    c.style.display = 'flex';
+    c.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem">
+        <span class="card-tag">${labels[sit]}</span>
+        <span style="font-size:0.75rem;color:var(--muted)">${idx + 1} of ${list.length} excuses</span>
+      </div>
+      <div class="excuse-box">${list[idx]}</div>
+      <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+        <button class="btn btn-outline" onclick="generateExcuse()" style="flex:1">Try Another →</button>
+        <button class="btn btn-secondary" onclick="copyExcuse()" style="flex:1">📋 Copy Text</button>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted)">💡 Tip: Replace any bracketed placeholders like [Name] or [event] before sending.</div>
+    `;
+  }
+
+  function copyExcuse() {
+    const box = document.querySelector('.excuse-box');
+    if (!box) return;
+    navigator.clipboard.writeText(box.innerText).then(() => {
+      const btn = document.querySelectorAll('.btn-secondary')[0];
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy Text', 2000);
+    });
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workout Generator — Custom Workouts in Seconds | LifeCheatSheet</title>
+  <meta name="description" content="Generate a custom workout plan instantly. Choose your fitness goal, available time, and equipment — get a full structured workout with exercises, sets, and reps." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lifecheatsheet.com/tools/workout-generator.html" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="site-nav" data-root="../"></div>
+
+  <main class="page-wrap">
+    <div class="tool-header fu">
+      <a href="../index.html" class="back-link">← All Tools</a>
+      <div class="eyebrow">Fitness Tool</div>
+      <h1>Workout Generator</h1>
+      <p>No more staring at the gym floor wondering what to do. Pick your goal, time, and gear — get a full workout plan built for you right now.</p>
+    </div>
+
+    <div class="ad-slot ad-slot-sm">📢 Google AdSense — Leaderboard (728×90)</div>
+
+    <div class="tool-layout fu2">
+      <div class="panel">
+        <div class="panel-title">Your Setup</div>
+        <div class="form-group">
+          <label for="goal">Fitness Goal</label>
+          <select id="goal">
+            <option value="">— Choose goal —</option>
+            <option value="muscle">Build Muscle</option>
+            <option value="fatloss">Fat Loss</option>
+            <option value="endurance">Endurance & Cardio</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="time">Time Available</label>
+          <select id="time">
+            <option value="">— Choose duration —</option>
+            <option value="20">20 minutes</option>
+            <option value="30">30 minutes</option>
+            <option value="45">45 minutes</option>
+            <option value="60">60 minutes</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="equipment">Equipment Available</label>
+          <select id="equipment">
+            <option value="">— Choose equipment —</option>
+            <option value="none">No Equipment (Bodyweight)</option>
+            <option value="dumbbells">Dumbbells Only</option>
+            <option value="gym">Full Gym</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="generateWorkout()">Build My Workout ⚡</button>
+      </div>
+
+      <div class="result-panel">
+        <div class="panel-title">Your Workout</div>
+        <div class="result-empty" id="result-empty"><div class="ei">💪</div><div>Choose your setup to generate a workout.</div></div>
+        <div id="result-content" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="affiliate-bar">
+      <p>🏋️ Need home gym equipment? Build your setup on a budget.</p>
+      <a href="#">Shop Fitness Equipment →</a>
+    </div>
+
+    <div class="ad-slot">📢 Google AdSense — Rectangle (336×280)</div>
+
+    <section class="related-section fu4">
+      <div class="section-label">More Tools</div>
+      <h2 class="section-title">Keep the momentum going</h2>
+      <div class="related-grid">
+        <a href="buy-calculator.html" class="related-card"><span class="rc-icon">🛒</span><span class="rc-name">Should I Buy This?</span></a>
+        <a href="side-hustle-generator.html" class="related-card"><span class="rc-icon">💼</span><span class="rc-name">Side Hustle Generator</span></a>
+        <a href="excuse-generator.html" class="related-card"><span class="rc-icon">😅</span><span class="rc-name">Excuse Generator</span></a>
+        <a href="movie-picker.html" class="related-card"><span class="rc-icon">🎬</span><span class="rc-name">Movie Picker</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-root="../"></div>
+  <script src="../script.js"></script>
+  <script>
+  const W = {
+    muscle: {
+      none: {
+        warmup:  [['Jumping Jacks','3×30 sec'],['Arm Circles','2×20'],['Hip Circles','2×20 sec']],
+        main:    [['Push-Ups','4×12'],['Pike Push-Ups','3×10'],['Diamond Push-Ups','3×8'],['Bulgarian Split Squat','3×10 each'],['Glute Bridge','4×15'],['Plank Shoulder Taps','3×20 total'],['Tricep Dips (chair)','3×12'],['Superman Hold','3×12']],
+        cooldown:[['Chest Stretch','60 sec'],['Hip Flexor Stretch','60 sec each'],['Child\'s Pose','90 sec']]
+      },
+      dumbbells: {
+        warmup:  [['Arm Circles','2×20'],['Bodyweight Squat','2×15'],['Shoulder Rolls','30 sec']],
+        main:    [['DB Bench Press','4×10'],['DB Row','4×10 each'],['DB Shoulder Press','3×10'],['DB Curl','3×12'],['DB Skullcrusher','3×10'],['Goblet Squat','4×12'],['Romanian Deadlift','3×12'],['Lateral Raise','3×12']],
+        cooldown:[['Chest Doorway Stretch','60 sec'],['Lat Stretch','60 sec'],['Quad Stretch','60 sec each']]
+      },
+      gym: {
+        warmup:  [['Treadmill Walk','5 min'],['Dynamic Stretching','3 min'],['Empty Bar Warm-up','2×10']],
+        main:    [['Barbell Bench Press','4×8'],['Barbell Row','4×8'],['Overhead Press','3×8'],['Lat Pulldown','3×10'],['Barbell Squat','4×8'],['Cable Curl','3×12'],['Tricep Pushdown','3×12'],['Leg Press','3×10']],
+        cooldown:[['Foam Roll Back','2 min'],['Pec Stretch','60 sec'],['Hamstring Stretch','60 sec each']]
+      }
+    },
+    fatloss: {
+      none: {
+        warmup:  [['March in Place','2 min'],['Arm Swings','30 sec'],['Leg Swings','30 sec each']],
+        main:    [['Burpees','4×10'],['Jump Squats','4×15'],['Mountain Climbers','3×30 sec'],['High Knees','3×30 sec'],['Push-Up to T-Rotation','3×10'],['Lateral Shuffle','3×30 sec'],['Plank','3×45 sec'],['Speed Skaters','3×20']],
+        cooldown:[['Walk in Place','2 min'],['Standing Forward Fold','60 sec'],['Seated Twist','60 sec each']]
+      },
+      dumbbells: {
+        warmup:  [['March in Place','2 min'],['Shoulder Rolls','30 sec'],['Hip Circles','30 sec']],
+        main:    [['DB Thruster','4×12'],['Renegade Row','4×8 each'],['DB Swing','4×15'],['Walking Lunge + Press','3×10 each'],['DB Burpee','3×8'],['Lateral Raise','3×12'],['Goblet Squat Pulse','3×20'],['DB Russian Twist','3×20']],
+        cooldown:[['Cool-down Walk','2 min'],['Hip Flexor Stretch','60 sec each'],['Shoulder Cross Stretch','60 sec each']]
+      },
+      gym: {
+        warmup:  [['Rowing Machine','3 min'],['Leg Swings','30 sec each'],['Arm Circles','30 sec']],
+        main:    [['Treadmill Intervals (30s sprint/30s walk)','10 min'],['DB Circuit: Squat + Press','4×12'],['Cable Row','3×12'],['Box Jumps','3×10'],['Battle Ropes','3×30 sec'],['Elliptical Sprint','3×30 sec'],['Ab Rollout','3×10'],['Stair Climber','5 min']],
+        cooldown:[['Treadmill Cool Walk','3 min'],['Foam Roll Quads','2 min'],['Child\'s Pose','60 sec']]
+      }
+    },
+    endurance: {
+      none: {
+        warmup:  [['Brisk Walk in Place','3 min'],['Leg Swings','30 sec each'],['Torso Twists','30 sec']],
+        main:    [['Step-Ups (chair)','3×2 min'],['Jogging in Place','3×2 min'],['Jump Rope (simulate)','3×60 sec'],['Shadowboxing','3×60 sec'],['Bear Crawl','3×20 sec'],['Slow Burpees','3×8'],['Reverse Lunges','3×12 each'],['Flutter Kicks','3×30 sec']],
+        cooldown:[['Slow Walk','3 min'],['Calf Stretch','60 sec each'],['Standing Side Bend','60 sec each']]
+      },
+      dumbbells: {
+        warmup:  [['March in Place','3 min'],['Arm Swings','30 sec'],['Hip Openers','30 sec each']],
+        main:    [['DB Thruster Circuit (no rest)','4×12'],['Alternating Lunges','3×60 sec'],['DB Step Tap','3×60 sec'],['Single-Arm Carry Walk','3×30 m each'],['Alt Romanian Deadlift','3×12 each'],['Farmer\'s Carry','3×40 m'],['Core: V-up + DB Russian Twist','3×12'],['DB Clean + Press','3×10']],
+        cooldown:[['Cool-down Walk','2 min'],['Hip Flexor Stretch','60 sec each'],['Spinal Twist','60 sec each']]
+      },
+      gym: {
+        warmup:  [['Rowing Machine','5 min'],['Dynamic Stretching','2 min'],['Light Jog','2 min']],
+        main:    [['Bike Intervals (20s hard/40s easy)','10 min'],['Elliptical Steady State','10 min'],['Stair Master','5 min'],['Treadmill Incline Walk (8%)','10 min'],['Jump Rope','3×60 sec'],['Plank to Push-Up','3×10'],['Battle Ropes','3×30 sec'],['Cool-Down Bike','5 min']],
+        cooldown:[['Treadmill Walk','3 min'],['Hamstring Stretch','60 sec each'],['Pigeon Pose','60 sec each']]
+      }
+    }
+  };
+
+  const COUNTS = { 20: 4, 30: 5, 45: 6, 60: 8 };
+
+  function generateWorkout() {
+    const goal  = document.getElementById('goal').value;
+    const time  = document.getElementById('time').value;
+    const equip = document.getElementById('equipment').value;
+    if (!goal || !time || !equip) { alert('Please select all three options.'); return; }
+
+    const data  = W[goal][equip];
+    const count = COUNTS[time] || 5;
+    const exercises = data.main.slice(0, count);
+
+    const gLabel = { muscle:'Build Muscle', fatloss:'Fat Loss', endurance:'Endurance' }[goal];
+    const eLabel = { none:'Bodyweight', dumbbells:'Dumbbells', gym:'Full Gym' }[equip];
+
+    const exRows = arr => arr.map(e => `
+      <div class="exercise-item">
+        <span class="exercise-name">${e[0]}</span>
+        <span class="exercise-sets">${e[1]}</span>
+      </div>`).join('');
+
+    document.getElementById('result-empty').style.display = 'none';
+    const c = document.getElementById('result-content');
+    c.style.display = 'block';
+    c.innerHTML = `
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem">
+        <span class="card-tag">${gLabel}</span>
+        <span class="card-tag">${time} min</span>
+        <span class="card-tag">${eLabel}</span>
+      </div>
+      <div class="workout-phase">🔥 Warm-Up (3–5 min)</div>
+      <div class="exercise-list">${exRows(data.warmup)}</div>
+      <div class="workout-phase">⚡ Main Workout</div>
+      <div class="exercise-list">${exRows(exercises)}</div>
+      <div class="workout-phase">🧘 Cool-Down</div>
+      <div class="exercise-list">${exRows(data.cooldown)}</div>
+      <div style="margin-top:1rem;font-size:0.8rem;color:var(--muted);border-top:1px solid var(--border);padding-top:0.75rem">
+        💡 Rest: 60–90 sec (muscle) · 30–45 sec (fat loss) · Minimal (endurance)
+      </div>`;
+  }
+  </script>
+</body>
+</html>

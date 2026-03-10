@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Picker — Find What to Watch Tonight | LifeCheatSheet</title>
+  <meta name="description" content="Stop scrolling for 20 minutes trying to pick a movie. The LifeCheatSheet Movie Picker suggests 3 great films based on your genre, mood, and streaming service." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lifecheatsheet.com/tools/movie-picker.html" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="site-nav" data-root="../"></div>
+
+  <main class="page-wrap">
+    <div class="tool-header fu">
+      <a href="../index.html" class="back-link">← All Tools</a>
+      <div class="eyebrow">Entertainment Tool</div>
+      <h1>Movie Picker</h1>
+      <p>Tired of scrolling for 25 minutes before giving up and rewatching The Office? Pick your mood and get 3 solid movie picks — decided.</p>
+    </div>
+
+    <div class="ad-slot ad-slot-sm">📢 Google AdSense — Leaderboard (728×90)</div>
+
+    <div class="tool-layout fu2">
+      <div class="panel">
+        <div class="panel-title">Your Preferences</div>
+        <div class="form-group">
+          <label for="genre">Genre</label>
+          <select id="genre">
+            <option value="">— Choose genre —</option>
+            <option value="action">Action / Thriller</option>
+            <option value="comedy">Comedy</option>
+            <option value="drama">Drama</option>
+            <option value="scifi">Sci-Fi</option>
+            <option value="horror">Horror</option>
+            <option value="romance">Romance</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mood">Mood</label>
+          <select id="mood">
+            <option value="">— Choose mood —</option>
+            <option value="light">Light &amp; Fun</option>
+            <option value="intense">Edge-of-Seat Intense</option>
+            <option value="mindless">Brain Off, Just Enjoy</option>
+            <option value="emotional">Ready to Feel Things</option>
+            <option value="inspiring">Want to Feel Inspired</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="service">Streaming Service</label>
+          <select id="service">
+            <option value="">— Choose service —</option>
+            <option value="netflix">Netflix</option>
+            <option value="hulu">Hulu</option>
+            <option value="prime">Amazon Prime</option>
+            <option value="disney">Disney+</option>
+            <option value="any">Any / I'll Search It</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="pickMovies()">Pick My Movies ⚡</button>
+      </div>
+
+      <div class="result-panel">
+        <div class="panel-title">Tonight's Picks</div>
+        <div class="result-empty" id="result-empty"><div class="ei">🎬</div><div>Choose your preferences to get movie suggestions.</div></div>
+        <div id="result-content" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="affiliate-bar">
+      <p>🍿 Compare streaming plans and bundles to find the best deal.</p>
+      <a href="#">Compare Streaming Services →</a>
+    </div>
+
+    <div class="ad-slot">📢 Google AdSense — Rectangle (336×280)</div>
+
+    <section class="related-section fu4">
+      <div class="section-label">More Tools</div>
+      <h2 class="section-title">Keep the momentum going</h2>
+      <div class="related-grid">
+        <a href="buy-calculator.html" class="related-card"><span class="rc-icon">🛒</span><span class="rc-name">Should I Buy This?</span></a>
+        <a href="workout-generator.html" class="related-card"><span class="rc-icon">💪</span><span class="rc-name">Workout Generator</span></a>
+        <a href="excuse-generator.html" class="related-card"><span class="rc-icon">😅</span><span class="rc-name">Excuse Generator</span></a>
+        <a href="side-hustle-generator.html" class="related-card"><span class="rc-icon">💼</span><span class="rc-name">Side Hustle Generator</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-root="../"></div>
+  <script src="../script.js"></script>
+  <script>
+  const MOVIES = [
+    { title:'Mad Max: Fury Road', year:2015, genre:['action'], mood:['intense','mindless'], rating:'8.1', desc:'A relentless, chrome-polished chase film that never lets you breathe. Pure cinematic fuel.' },
+    { title:'John Wick', year:2014, genre:['action'], mood:['intense','mindless'], rating:'7.4', desc:'Keanu Reeves is unstoppable. Slick action choreography and a surprisingly rich world.' },
+    { title:'Edge of Tomorrow', year:2014, genre:['action','scifi'], mood:['intense','inspiring'], rating:'7.9', desc:'Tom Cruise relives a time loop on an alien battlefield. Smarter than it looks.' },
+    { title:'Mission: Impossible — Fallout', year:2018, genre:['action'], mood:['intense','mindless'], rating:'7.7', desc:'Practical stunts, zero CGI nonsense. The best action sequel in years.' },
+    { title:'The Dark Knight', year:2008, genre:['action'], mood:['intense','emotional'], rating:'9.0', desc:'Heath Ledger\'s Joker is one of cinema\'s greatest performances. A crime epic disguised as a superhero film.' },
+    { title:'Spider-Man: Into the Spider-Verse', year:2018, genre:['action'], mood:['light','inspiring'], rating:'8.4', desc:'Visually unlike anything else. A love letter to the Spider-Man mythology and comic art.' },
+    { title:'Superbad', year:2007, genre:['comedy'], mood:['light','mindless'], rating:'7.6', desc:'Endlessly quotable. A teenage night-out story that feels painfully real and funny.' },
+    { title:'The Grand Budapest Hotel', year:2014, genre:['comedy','drama'], mood:['light','inspiring'], rating:'8.1', desc:'Wes Anderson at peak Wes Anderson. Meticulous, funny, and surprisingly moving.' },
+    { title:'Knives Out', year:2019, genre:['comedy','drama'], mood:['light','intense'], rating:'7.9', desc:'A whodunit that cleverly subverts the whodunit. Daniel Craig having the time of his life.' },
+    { title:'Game Night', year:2018, genre:['comedy'], mood:['light','mindless'], rating:'7.0', desc:'A comedy that\'s way cleverer than the trailer suggests. Perfect for movie nights with a group.' },
+    { title:'The Nice Guys', year:2016, genre:['comedy','action'], mood:['light','mindless'], rating:'7.4', desc:'Ryan Gosling and Russell Crowe have incredible chemistry in this witty 70s noir.' },
+    { title:'Parasite', year:2019, genre:['drama','horror'], mood:['intense','emotional'], rating:'8.5', desc:'Bong Joon-ho\'s Oscar winner defies genre labels. Gripping, funny, and devastating.' },
+    { title:'The Shawshank Redemption', year:1994, genre:['drama'], mood:['emotional','inspiring'], rating:'9.3', desc:'Probably the most comforting film ever made. A masterclass in hope and perseverance.' },
+    { title:'Everything Everywhere All at Once', year:2022, genre:['drama','scifi'], mood:['emotional','inspiring'], rating:'7.8', desc:'A laundromat owner discovers multiverse powers. Absurd, beautiful, and genuinely moving.' },
+    { title:'Whiplash', year:2014, genre:['drama'], mood:['intense','inspiring'], rating:'8.5', desc:'A drummer pursues perfection under a brutal mentor. One of the most relentlessly tense films ever made.' },
+    { title:'Arrival', year:2016, genre:['scifi','drama'], mood:['emotional','intense'], rating:'7.9', desc:'An alien contact story more interested in language and grief than explosions. Quietly stunning.' },
+    { title:'Interstellar', year:2014, genre:['scifi'], mood:['emotional','intense'], rating:'8.7', desc:'Nolan\'s most ambitious film. Emotionally devastating, especially if you\'re a parent.' },
+    { title:'Blade Runner 2049', year:2017, genre:['scifi','drama'], mood:['intense','emotional'], rating:'8.0', desc:'A slow, gorgeous, philosophical sequel that for many surpasses the original.' },
+    { title:'Ex Machina', year:2014, genre:['scifi','drama'], mood:['intense'], rating:'7.7', desc:'A contained AI thriller with incredible performances and a gut-punch ending.' },
+    { title:'The Martian', year:2015, genre:['scifi'], mood:['inspiring','light'], rating:'8.0', desc:'Matt Damon grows potatoes on Mars. Optimistic, funny, and technically grounded.' },
+    { title:'Get Out', year:2017, genre:['horror','drama'], mood:['intense'], rating:'7.7', desc:'Jordan Peele\'s debut. Social horror at its most precise and unsettling.' },
+    { title:'A Quiet Place', year:2018, genre:['horror'], mood:['intense'], rating:'7.5', desc:'Sound is death. A family survives in near-total silence. Masterfully tense filmmaking.' },
+    { title:'The Conjuring', year:2013, genre:['horror'], mood:['intense','mindless'], rating:'7.5', desc:'James Wan proves you don\'t need gore to terrify. Atmosphere over everything.' },
+    { title:'About Time', year:2013, genre:['romance','drama'], mood:['emotional','light'], rating:'7.8', desc:'A man can travel in time and uses it to appreciate the everyday. Sweet and quietly profound.' },
+    { title:'La La Land', year:2016, genre:['romance','drama'], mood:['emotional','inspiring'], rating:'8.0', desc:'Dreamers in Los Angeles. Beautiful music and a bittersweet ending that won\'t leave you quickly.' },
+    { title:'Crazy, Stupid, Love', year:2011, genre:['romance','comedy'], mood:['light','emotional'], rating:'7.4', desc:'Ryan Gosling teaches Steve Carell how to dress. Multiple storylines that weave together extremely well.' },
+    { title:'Pride & Prejudice', year:2005, genre:['romance','drama'], mood:['emotional','light'], rating:'7.8', desc:'Keira Knightley and Matthew Macfadyen. The rain scene alone earns its place on any list.' },
+    { title:'A Beautiful Mind', year:2001, genre:['drama'], mood:['inspiring','emotional'], rating:'8.2', desc:'Russell Crowe as John Nash. A portrait of genius and struggle that stays with you.' },
+    { title:'Hidden Figures', year:2016, genre:['drama'], mood:['inspiring'], rating:'7.8', desc:'The true story of three Black women who helped send John Glenn to orbit. Uplifting and long overdue.' },
+    { title:'The Pursuit of Happyness', year:2006, genre:['drama'], mood:['inspiring','emotional'], rating:'8.0', desc:'Will Smith and his son survive homelessness while chasing an unpaid internship. It earns every tear.' },
+  ];
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function pickMovies() {
+    const genre   = document.getElementById('genre').value;
+    const mood    = document.getElementById('mood').value;
+    const service = document.getElementById('service').value;
+    if (!genre || !mood || !service) { alert('Please select all three options.'); return; }
+
+    let pool = MOVIES.filter(m => m.genre.includes(genre) && m.mood.includes(mood));
+    if (pool.length < 3) pool = MOVIES.filter(m => m.genre.includes(genre));
+    if (pool.length < 3) pool = MOVIES.filter(m => m.mood.includes(mood));
+    if (pool.length < 3) pool = MOVIES;
+
+    const picks  = shuffle(pool).slice(0, 3);
+    const sLabel = { netflix:'Netflix', hulu:'Hulu', prime:'Prime Video', disney:'Disney+', any:'Any Service' }[service];
+
+    document.getElementById('result-empty').style.display = 'none';
+    const c = document.getElementById('result-content');
+    c.style.display = 'block';
+    c.innerHTML = `
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem">
+        <span class="card-tag">${genre}</span><span class="card-tag">${mood}</span><span class="card-tag">${sLabel}</span>
+      </div>
+      <div class="movie-list">
+        ${picks.map((m, i) => `
+          <div class="movie-item">
+            <div class="movie-title">${i + 1}. ${m.title}</div>
+            <div class="movie-meta">⭐ ${m.rating} &middot; ${m.year}</div>
+            <div class="movie-desc">${m.desc}</div>
+          </div>`).join('')}
+      </div>
+      <button class="btn btn-outline" onclick="pickMovies()" style="width:100%;margin-top:0.75rem">Shuffle Again →</button>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">
+        💡 Availability varies by region. Search your streaming service to confirm these are available.
+      </div>`;
+  }
+  </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Side Hustle Generator — Find Your Perfect Side Income | LifeCheatSheet</title>
+  <meta name="description" content="Not sure how to earn extra money? The LifeCheatSheet Side Hustle Generator matches your skills, budget, and free time to suggest 3 realistic side income ideas." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lifecheatsheet.com/tools/side-hustle-generator.html" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div id="site-nav" data-root="../"></div>
+
+  <main class="page-wrap">
+    <div class="tool-header fu">
+      <a href="../index.html" class="back-link">← All Tools</a>
+      <div class="eyebrow">Money Tool</div>
+      <h1>Side Hustle Generator</h1>
+      <p>Extra income doesn't have to be complicated. Tell us what you have to work with and we'll match you to 3 realistic side hustle ideas you can actually start.</p>
+    </div>
+
+    <div class="ad-slot ad-slot-sm">📢 Google AdSense — Leaderboard (728×90)</div>
+
+    <div class="tool-layout fu2">
+      <div class="panel">
+        <div class="panel-title">Your Situation</div>
+        <div class="form-group">
+          <label for="skills">Your Skills</label>
+          <select id="skills">
+            <option value="">— Choose skills —</option>
+            <option value="creative">Creative (Writing, Design, Photo, Video)</option>
+            <option value="tech">Tech (Coding, Data, IT, Systems)</option>
+            <option value="people">People (Teaching, Coaching, Sales, Care)</option>
+            <option value="physical">Physical (Handyman, Driving, Fitness, Labour)</option>
+            <option value="business">Business (Marketing, Finance, Admin, Strategy)</option>
+            <option value="none">No Specific Skills Yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="budget">Startup Budget</label>
+          <select id="budget">
+            <option value="">— Choose budget —</option>
+            <option value="zero">$0 — No money to invest</option>
+            <option value="low">$1–$100 — Low budget</option>
+            <option value="mid">$100–$500 — Some funds available</option>
+            <option value="high">$500+ — Ready to invest</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="hours">Free Hours Per Week</label>
+          <select id="hours">
+            <option value="">— Choose hours —</option>
+            <option value="few">1–5 hours</option>
+            <option value="part">5–15 hours</option>
+            <option value="plenty">15–30 hours</option>
+            <option value="full">30+ hours</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="generateHustles()">Show My Hustles ⚡</button>
+      </div>
+
+      <div class="result-panel">
+        <div class="panel-title">Your Side Hustle Picks</div>
+        <div class="result-empty" id="result-empty"><div class="ei">💼</div><div>Select your situation to see matched side hustles.</div></div>
+        <div id="result-content" style="display:none"></div>
+      </div>
+    </div>
+
+    <div class="affiliate-bar">
+      <p>🚀 Ready to launch? Get a free website for your side hustle in minutes.</p>
+      <a href="#">Try Website Builder (Affiliate) →</a>
+    </div>
+
+    <div class="ad-slot">📢 Google AdSense — Rectangle (336×280)</div>
+
+    <section class="related-section fu4">
+      <div class="section-label">More Tools</div>
+      <h2 class="section-title">Keep the momentum going</h2>
+      <div class="related-grid">
+        <a href="buy-calculator.html" class="related-card"><span class="rc-icon">🛒</span><span class="rc-name">Should I Buy This?</span></a>
+        <a href="workout-generator.html" class="related-card"><span class="rc-icon">💪</span><span class="rc-name">Workout Generator</span></a>
+        <a href="excuse-generator.html" class="related-card"><span class="rc-icon">😅</span><span class="rc-name">Excuse Generator</span></a>
+        <a href="movie-picker.html" class="related-card"><span class="rc-icon">🎬</span><span class="rc-name">Movie Picker</span></a>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer" data-root="../"></div>
+  <script src="../script.js"></script>
+  <script>
+  const HUSTLES = [
+    {
+      title: 'Freelance Copywriting',
+      skills: ['creative', 'business'], budget: ['zero', 'low'], hours: ['few', 'part', 'plenty', 'full'],
+      tags: ['Remote', 'Flexible', '$20–$100/hr'],
+      desc: 'Businesses constantly need blog posts, website copy, emails, and social content. Start on Upwork or Fiverr with a small portfolio of sample pieces — no experience required to land your first client.'
+    },
+    {
+      title: 'Graphic Design Services',
+      skills: ['creative'], budget: ['zero', 'low'], hours: ['part', 'plenty', 'full'],
+      tags: ['Remote', 'Portfolio-Based', '$25–$75/hr'],
+      desc: 'Logos, social media graphics, and branding packages are always in demand. Use Canva or Adobe tools, build a portfolio on Behance, and find clients on Fiverr or local Facebook groups.'
+    },
+    {
+      title: 'YouTube Channel or Newsletter',
+      skills: ['creative', 'none'], budget: ['zero', 'low'], hours: ['part', 'plenty', 'full'],
+      tags: ['Long-Term', 'Passive Income', 'Scalable'],
+      desc: 'Pick a topic you know something about and start creating content consistently. Monetization takes 6–12 months but scales significantly — ad revenue, sponsorships, and digital products all compound over time.'
+    },
+    {
+      title: 'Stock Photo / Video Creator',
+      skills: ['creative'], budget: ['low', 'mid'], hours: ['few', 'part'],
+      tags: ['Passive', 'Royalties', 'Portfolio'],
+      desc: 'Upload photos or video clips to Shutterstock, Adobe Stock, or Pond5. Each download earns a royalty. Takes time to build a library but income becomes increasingly passive.'
+    },
+    {
+      title: 'Freelance Web Development',
+      skills: ['tech'], budget: ['zero'], hours: ['part', 'plenty', 'full'],
+      tags: ['High Demand', '$50–$150/hr', 'Remote'],
+      desc: 'Even basic HTML/CSS/WordPress skills can land you small business website projects. Start local — restaurants, therapists, and small retailers all need simple websites and will pay $500–$3,000 per project.'
+    },
+    {
+      title: 'App or Tool Building (SaaS)',
+      skills: ['tech'], budget: ['zero', 'low'], hours: ['plenty', 'full'],
+      tags: ['High Ceiling', 'Scalable', 'Technical'],
+      desc: 'If you can code, you can build a small tool that solves a specific problem and charge a monthly subscription. Start small — a simple Chrome extension or niche web app can generate recurring income.'
+    },
+    {
+      title: 'IT Support / Tech Setup',
+      skills: ['tech'], budget: ['zero'], hours: ['few', 'part'],
+      tags: ['Local', 'Quick Cash', '$40–$80/hr'],
+      desc: 'Help non-tech-savvy people with computer setup, troubleshooting, printer issues, or home network setup. Advertise on Nextdoor, Facebook Marketplace, or local community boards.'
+    },
+    {
+      title: 'Data Entry / Virtual Assistant',
+      skills: ['tech', 'none'], budget: ['zero'], hours: ['few', 'part', 'plenty'],
+      tags: ['Beginner Friendly', 'Remote', '$15–$25/hr'],
+      desc: 'Business owners need help with emails, scheduling, spreadsheet management, and research. Find clients on Upwork, Belay, or Time Etc. Easy to start with zero experience.'
+    },
+    {
+      title: 'Online Tutoring',
+      skills: ['people'], budget: ['zero'], hours: ['few', 'part', 'plenty'],
+      tags: ['High Demand', '$20–$60/hr', 'Flexible'],
+      desc: 'Tutor students in any subject you know well — math, science, English, SAT prep, or even a second language. Platforms like Wyzant, Tutor.com, or Preply handle client matching for you.'
+    },
+    {
+      title: 'Life / Career Coaching',
+      skills: ['people', 'business'], budget: ['zero', 'low'], hours: ['part', 'plenty'],
+      tags: ['High Value', '$50–$200/hr', 'Personal Brand'],
+      desc: 'If you\'ve achieved something worth teaching — career change, fitness, productivity, entrepreneurship — people will pay for structured guidance. Start with 1-on-1 calls and build from there.'
+    },
+    {
+      title: 'Pet Sitting / Dog Walking',
+      skills: ['people', 'physical'], budget: ['zero'], hours: ['few', 'part'],
+      tags: ['Local', 'Quick Start', '$15–$30/hr'],
+      desc: 'Sign up on Rover or Wag to find clients nearby who need dog walks or pet sitting. Consistent demand, flexible hours, and no experience required beyond liking animals.'
+    },
+    {
+      title: 'Personal Training or Fitness Coaching',
+      skills: ['people', 'physical'], budget: ['low', 'mid'], hours: ['part', 'plenty'],
+      tags: ['Local or Online', '$40–$100/hr', 'Certification Helps'],
+      desc: 'Offer in-person sessions at a local park or gym, or coach clients remotely via video. A certification (NASM, ACE) helps but isn\'t required to start. Build a client base through word of mouth.'
+    },
+    {
+      title: 'Handyman Services',
+      skills: ['physical'], budget: ['low', 'mid'], hours: ['part', 'plenty'],
+      tags: ['Local', 'High Demand', '$30–$70/hr'],
+      desc: 'Basic home repair, furniture assembly, TV mounting, or painting are in constant demand. Advertise on TaskRabbit, Angi, or local neighborhood apps. Charge per job or hourly.'
+    },
+    {
+      title: 'Delivery Driving',
+      skills: ['physical', 'none'], budget: ['zero'], hours: ['few', 'part', 'plenty'],
+      tags: ['Instant Start', 'Flexible', '$15–$25/hr'],
+      desc: 'Sign up for DoorDash, Uber Eats, Instacart, or Amazon Flex. Work whenever you want, get paid weekly. Best in urban or suburban areas with high restaurant density.'
+    },
+    {
+      title: 'Lawn Care / Landscaping',
+      skills: ['physical'], budget: ['mid', 'high'], hours: ['part', 'plenty', 'full'],
+      tags: ['Seasonal', 'Local', '$30–$60/hr'],
+      desc: 'Mowing, edging, leaf removal, and landscaping are in high demand in spring and summer. Start with a basic mower and one or two neighbors as clients, then scale with referrals.' 
+    },
+    {
+      title: 'Freelance Marketing Consulting',
+      skills: ['business'], budget: ['zero'], hours: ['part', 'plenty'],
+      tags: ['High Value', '$50–$150/hr', 'Remote'],
+      desc: 'Small businesses need help with social media strategy, email marketing, paid ads, or SEO. Package your experience as a monthly retainer and find clients on LinkedIn or through referrals.'
+    },
+    {
+      title: 'Bookkeeping for Small Businesses',
+      skills: ['business'], budget: ['zero', 'low'], hours: ['few', 'part'],
+      tags: ['Remote', 'Recurring Revenue', '$25–$60/hr'],
+      desc: 'Many small business owners hate managing finances. With basic accounting knowledge and tools like QuickBooks, you can manage books for 3–5 clients monthly for consistent income.' 
+    },
+    {
+      title: 'Dropshipping Store',
+      skills: ['business', 'none'], budget: ['mid', 'high'], hours: ['part', 'plenty'],
+      tags: ['E-Commerce', 'Scalable', 'Variable Income'],
+      desc: 'Set up a Shopify store, find products on AliExpress or Zendrop, and run ads to drive traffic. Margins are thin but scalable. Expect 2–6 months before seeing consistent profit.'
+    },
+    {
+      title: 'Sell Digital Products',
+      skills: ['creative', 'business', 'none'], budget: ['zero'], hours: ['part', 'plenty'],
+      tags: ['Passive', 'Scalable', 'One-Time Effort'],
+      desc: 'Create and sell templates, ebooks, Notion dashboards, or Lightroom presets on Etsy, Gumroad, or your own site. One product can sell hundreds of times with zero ongoing effort.'
+    },
+    {
+      title: 'Reselling (Thrift Flipping)',
+      skills: ['none', 'physical', 'business'], budget: ['low', 'mid'], hours: ['few', 'part'],
+      tags: ['Fun', 'Local + Online', 'Variable Income'],
+      desc: 'Buy underpriced items at thrift stores, garage sales, or Facebook Marketplace, then sell them for profit on eBay, Poshmark, or Mercari. Popular categories: vintage clothing, electronics, furniture.' 
+    },
+    {
+      title: 'Print-on-Demand Merchandise',
+      skills: ['creative', 'none'], budget: ['zero', 'low'], hours: ['few', 'part'],
+      tags: ['Passive', 'No Inventory', 'Long-Term'],
+      desc: 'Design t-shirts, mugs, or tote bags and list them on Redbubble, Merch by Amazon, or Printful. You earn a margin on every sale — no inventory, no shipping, no upfront cost.' 
+    },
+  ];
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function generateHustles() {
+    const skills = document.getElementById('skills').value;
+    const budget = document.getElementById('budget').value;
+    const hours  = document.getElementById('hours').value;
+    if (!skills || !budget || !hours) { alert('Please select all three options.'); return; }
+
+    // Match all three criteria
+    let pool = HUSTLES.filter(h => h.skills.includes(skills) && h.budget.includes(budget) && h.hours.includes(hours));
+    // Fallback: skills + hours
+    if (pool.length < 3) pool = HUSTLES.filter(h => h.skills.includes(skills) && h.hours.includes(hours));
+    // Fallback: skills only
+    if (pool.length < 3) pool = HUSTLES.filter(h => h.skills.includes(skills));
+    // Final fallback
+    if (pool.length < 3) pool = HUSTLES;
+
+    const picks = shuffle(pool).slice(0, 3);
+
+    const sLabel = { creative:'Creative', tech:'Tech', people:'People-Focused', physical:'Physical', business:'Business', none:'No Specific Skills' }[skills];
+    const bLabel = { zero:'$0 Budget', low:'Under $100', mid:'$100–$500', high:'$500+' }[budget];
+    const hLabel = { few:'1–5 hrs/wk', part:'5–15 hrs/wk', plenty:'15–30 hrs/wk', full:'30+ hrs/wk' }[hours];
+
+    document.getElementById('result-empty').style.display = 'none';
+    const c = document.getElementById('result-content');
+    c.style.display = 'block';
+    c.innerHTML = `
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.75rem">
+        <span class="card-tag">${sLabel}</span>
+        <span class="card-tag">${bLabel}</span>
+        <span class="card-tag">${hLabel}</span>
+      </div>
+      <div class="hustle-list">
+        ${picks.map((h, i) => `
+          <div class="hustle-item">
+            <div class="hustle-title">${i + 1}. ${h.title}</div>
+            <div class="hustle-tags">${h.tags.map(t => `<span class="hustle-tag">${t}</span>`).join('')}</div>
+            <div class="hustle-desc">${h.desc}</div>
+          </div>`).join('')}
+      </div>
+      <button class="btn btn-outline" onclick="generateHustles()" style="width:100%;margin-top:0.75rem">Generate New Ideas →</button>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:0.5rem">
+        💡 Most successful side hustles take 1–3 months to earn consistently. Start with one and go deep before adding another.
+      </div>`;
+  }
+  </script>
+</body>
+</html>
